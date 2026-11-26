@@ -9,7 +9,10 @@ db, cache = SQLAlchemy(), Cache()
 
 def create_app():
     app = Flask(__name__)
-    uri = os.getenv("DATABASE_URL", "sqlite:///dev.db").replace("postgres://", "postgresql://", 1)
+    uri = os.getenv("DATABASE_URL", "sqlite:///dev.db")
+    for prefix in ("postgres://", "postgresql://"):   # pin the psycopg2 driver explicitly
+        if uri.startswith(prefix):
+            uri = "postgresql+psycopg2://" + uri[len(prefix):]
     redis = os.getenv("REDIS_URL")
     app.config.update(
         SECRET_KEY=os.environ.get("SECRET_KEY", "dev-only-change-me"),
