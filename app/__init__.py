@@ -26,7 +26,7 @@ def create_app():
     db.init_app(app)
     cache.init_app(app)
     from .routes import api, auth, pages
-    from .staff import staff, staff_pages
+    from .backoffice import staff, staff_pages
     from .dinein import dine
     svc = os.getenv("SERVICE", "all")   # all | ordering | backoffice -> one image, separately deployable services
     for bp, on in ((pages, 1), (auth, 1), (api, svc in ("all", "ordering")),
